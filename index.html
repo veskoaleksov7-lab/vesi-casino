@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vesi Casino — Официалното Казино Лоби</title>
+  <meta name="description" content="Vesi Casino — Модерна платформа за казино и спортни залагания с VesiCoin криптовалута. Играй слотове, залагай на спорт и спечели с VSC." />
+  <meta property="og:title" content="Vesi Casino" />
+  <meta property="og:description" content="Официалното онлайн казино с VesiCoin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ HEADER ═══════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Logo -->
+      <a href="#" class="logo-link" id="logoLink">
+        <div class="logo-chip">
+          <!-- SVG Casino Chip Logo -->
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer chip body -->
+            <circle cx="24" cy="24" r="23" fill="#0D0A12" stroke="#E8894A" stroke-width="1.5"/>
+            <!-- Edge decorations (alternating blocks around rim) -->
+            <g fill="#E8894A">
+              <rect x="22" y="1.5" width="4" height="5" rx="0.8"/>
+              <rect x="22" y="41.5" width="4" height="5" rx="0.8"/>
+              <rect x="1.5" y="22" width="5" height="4" rx="0.8"/>
+              <rect x="41.5" y="22" width="5" height="4" rx="0.8"/>
+              <rect x="33.8" y="4.2" width="4" height="5" rx="0.8" transform="rotate(45 35.8 6.7)"/>
+              <rect x="9" y="38.5" width="4" height="5" rx="0.8" transform="rotate(45 11 41)"/>
+              <rect x="38.5" y="33" width="5" height="4" rx="0.8" transform="rotate(45 41 35)"/>
+              <rect x="4.2" y="9" width="5" height="4" rx="0.8" transform="rotate(45 6.7 11)"/>
+            </g>
+            <!-- Inner decorative ring -->
+            <circle cx="24" cy="24" r="17" fill="none" stroke="#E8894A" stroke-width="1" stroke-dasharray="4 2.5"/>
+            <!-- Inner solid circle -->
+            <circle cx="24" cy="24" r="13" fill="#0D0A12"/>
+            <!-- Center text "Vesi" -->
+            <text x="24" y="28" text-anchor="middle" font-family="'Playfair Display', serif" font-size="8.5" font-weight="700" fill="#E8894A" letter-spacing="0.5">Vesi</text>
+          </svg>
+          <span class="logo-text">Casino</span>
+        </div>
+      </a>
+
+      <!-- Main tabs -->
+      <nav class="main-tabs" id="mainTabs">
+        <button class="tab-btn active" data-tab="casino" id="tabCasino">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span data-i18n="casino">Казино</span>
+        </button>
+        <button class="tab-btn" data-tab="sport" id="tabSport">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          <span data-i18n="sport">Спорт</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Center: Balance -->
+    <div class="header-center">
+      <div class="balance-widget" id="balanceWidget">
+        <div class="vsc-icon-mini">
+          <svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="10.5" fill="#0D0A12" stroke="#E8894A" stroke-width="1"/>
+            <circle cx="11" cy="11" r="7.5" fill="none" stroke="#E8894A" stroke-width="0.7" stroke-dasharray="2.5 1.5"/>
+            <text x="11" y="14.5" text-anchor="middle" font-family="'Playfair Display', serif" font-size="5" font-weight="700" fill="#E8894A">V</text>
+          </svg>
+        </div>
+        <div class="balance-info">
+          <span class="balance-label" data-i18n="balance">Баланс</span>
+          <span class="balance-amount" id="balanceAmount">1,250.00 <small>VSC</small></span>
+        </div>
+        <div class="currency-select-wrap">
+          <select class="currency-select" id="currencySelect">
+            <option value="VSC">VSC</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-wallet" id="walletBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span data-i18n="wallet">Портфейл</span>
+      </button>
+    </div>
+
+    <!-- Right: Icons -->
+    <div class="header-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Търси">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="notifBtn" aria-label="Известия">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge">3</span>
+      </button>
+      <button class="icon-btn" id="profileBtn" aria-label="Профил">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Language Toggle -->
+      <button class="lang-btn" id="langToggle" title="Switch Language">
+        <span id="langFlag">🇧🇬</span>
+        <span id="langCode">БГ</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ SIDEBAR ═══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+
+      <!-- Promotions (collapsible) -->
+      <div class="sidebar-group">
+        <button class="sidebar-item sidebar-toggle" id="promoToggle" aria-expanded="false">
+          <span class="si-icon">🎁</span>
+          <span class="si-label" data-i18n="promotions">Промоции</span>
+          <svg class="si-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="sidebar-submenu" id="promoMenu">
+          <a href="#" class="sidebar-subitem">
+            <span class="sub-dot"></span>
+            <span data-i18n="weekly_tombola">Седмична Томбола</span>
+            <span class="promo-badge">$75K</span>
+          </a>
+          <a href="#" class="sidebar-subitem">
+            <span class="sub-dot"></span>
+            <span data-i18n="weekly_race">Седмично Надпреварване</span>
+            <span class="promo-badge">$100K</span>
+          </a>
+          <a href="#" class="sidebar-subitem">
+            <span class="sub-dot"></span>
+            <span data-i18n="drop_rewards">Падащи Награди</span>
+          </a>
+          <a href="#" class="sidebar-subitem see-all">
+            <span data-i18n="see_all">→ Виж всички</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Affiliate -->
+      <a href="#" class="sidebar-item" id="affiliateLink">
+        <span class="si-icon">🤝</span>
+        <span class="si-label" data-i18n="affiliate">Афилиейт</span>
+      </a>
+
+      <!-- VIP Club -->
+      <a href="#" class="sidebar-item" id="vipLink">
+        <span class="si-icon">👑</span>
+        <span class="si-label" data-i18n="vip_club">VIP Клуб</span>
+        <span class="vip-badge">VIP</span>
+      </a>
+
+      <!-- Blog -->
+      <a href="#" class="sidebar-item" id="blogLink">
+        <span class="si-icon">📰</span>
+        <span class="si-label" data-i18n="blog">Блог</span>
+      </a>
+
+      <!-- Forum -->
+      <a href="#" class="sidebar-item" id="forumLink">
+        <span class="si-icon">💬</span>
+        <span class="si-label" data-i18n="forum">Форум</span>
+      </a>
+
+      <!-- Sponsorships (collapsible) -->
+      <div class="sidebar-group">
+        <button class="sidebar-item sidebar-toggle" id="sponsorToggle" aria-expanded="false">
+          <span class="si-icon">🏆</span>
+          <span class="si-label" data-i18n="sponsorships">Спонсорства</span>
+          <svg class="si-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="sidebar-submenu" id="sponsorMenu">
+          <a href="#" class="sidebar-subitem"><span class="sub-dot"></span><span data-i18n="partner_sports">Спортни Партньори</span></a>
+          <a href="#" class="sidebar-subitem"><span class="sub-dot"></span><span data-i18n="partner_esports">Е-Спорт Партньори</span></a>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Responsible Gaming -->
+      <a href="#" class="sidebar-item" id="responsibleLink">
+        <span class="si-icon">🛡️</span>
+        <span class="si-label" data-i18n="responsible_gaming">Отговорна Игра</span>
+      </a>
+
+      <!-- Live Support -->
+      <a href="#" class="sidebar-item sidebar-support" id="supportLink">
+        <span class="si-icon">🎧</span>
+        <span class="si-label" data-i18n="live_support">Поддръжка на живо</span>
+        <span class="live-dot-small"></span>
+      </a>
+
+      <!-- Language -->
+      <div class="sidebar-item sidebar-lang">
+        <span class="si-icon">🌐</span>
+        <select class="lang-select" id="sidebarLang">
+          <option value="bg">Български</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════════ MAIN CONTENT ═══════════════════════════════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ───── 3А: Profile Card + Banners ───── -->
+    <section class="section-top-row">
+
+      <!-- Profile Card -->
+      <div class="profile-card" id="profileCard">
+        <div class="profile-card-header">
+          <div class="profile-avatar">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#2A2040"/><path d="M18 19a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm-9 11a9 9 0 0 1 18 0" stroke="#E8894A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div class="profile-info">
+            <div class="profile-username">VesiPlayer_01</div>
+            <div class="profile-level" data-i18n="level">Ниво: Бронз</div>
+          </div>
+          <button class="fav-btn" id="favBtn" aria-label="Любими">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+        <div class="vip-progress-wrap">
+          <div class="vip-progress-labels">
+            <span data-i18n="vip_progress">VIP Прогрес</span>
+            <span class="vip-pct" id="vipPct">34%</span>
+          </div>
+          <div class="vip-progress-bar">
+            <div class="vip-progress-fill" id="vipFill" style="width:34%"></div>
+          </div>
+          <div class="vip-levels">
+            <span data-i18n="level_none">Няма</span>
+            <span data-i18n="level_bronze" class="vip-current-level">Бронз</span>
+            <span data-i18n="level_silver">Сребро</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Banners -->
+      <div class="promo-banners">
+        <!-- Casino Banner -->
+        <div class="promo-banner banner-casino" id="bannerCasino">
+          <div class="banner-content">
+            <div class="banner-tag" data-i18n="casino_tag">🎰 КАЗИНО</div>
+            <h2 class="banner-title" data-i18n="banner_casino_title">Играй. Спечели. Повтори.</h2>
+            <p class="banner-subtitle" data-i18n="banner_casino_sub">Стотици слотове и live маси</p>
+            <div class="banner-live-count">
+              <span class="live-dot"></span>
+              <span id="casinoCount">2,847</span>
+              <span data-i18n="playing_now">играчи онлайн</span>
+            </div>
+          </div>
+          <div class="banner-deco banner-deco-casino"></div>
+        </div>
+
+        <!-- Sport Banner -->
+        <div class="promo-banner banner-sport" id="bannerSport">
+          <div class="banner-content">
+            <div class="banner-tag" data-i18n="sport_tag">⚽ СПОРТ</div>
+            <h2 class="banner-title" data-i18n="banner_sport_title">Залагай на живо</h2>
+            <p class="banner-subtitle" data-i18n="banner_sport_sub">50+ спорта, хиляди събития</p>
+            <div class="banner-live-count">
+              <span class="live-dot"></span>
+              <span id="sportCount">1,203</span>
+              <span data-i18n="betting_now">залагат сега</span>
+            </div>
+          </div>
+          <div class="banner-deco banner-deco-sport"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── 3Б: Search + Filters ───── -->
+    <section class="section-search">
+      <div class="search-row">
+        <div class="search-tab-select">
+          <button class="search-tab active" data-stab="casino" id="stabCasino">
+            <span data-i18n="casino">Казино</span>
+            <svg class="si-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="gameSearch" placeholder="Търси игра..." data-i18n-placeholder="search_placeholder" />
+        </div>
+        <div class="filter-chips">
+          <button class="filter-chip active" data-filter="all" id="filterAll"><span data-i18n="filter_all">Всички</span></button>
+          <button class="filter-chip" data-filter="slots" id="filterSlots"><span data-i18n="filter_slots">Слотове</span></button>
+          <button class="filter-chip" data-filter="live" id="filterLive"><span data-i18n="filter_live">На Живо</span></button>
+          <button class="filter-chip" data-filter="table" id="filterTable"><span data-i18n="filter_table">Маса</span></button>
+          <button class="filter-chip" data-filter="jackpot" id="filterJackpot"><span data-i18n="filter_jackpot">Jackpot</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── 3В: Trending Games ───── -->
+    <section class="section-games" id="sectionGames">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">🔥</span>
+          <h2 class="section-title" data-i18n="trending_games">Популярни Игри</h2>
+        </div>
+        <div class="slider-nav">
+          <button class="slider-arrow" id="gamesLeft" aria-label="Назад">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="slider-arrow" id="gamesRight" aria-label="Напред">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="games-slider-wrap">
+        <div class="games-slider" id="gamesSlider">
+
+          <!-- Active Games (4) — FIRST: 20 Super Hot -->
+          <div class="game-card active-game game-card-superhot" data-category="slots" id="card20SuperHot">
+            <a href="games/20-super-hot.html" class="game-card-link" style="position:absolute;inset:0;z-index:20;"></a>
+            <div class="game-art game-art-superhot">
+              <div class="game-art-inner">
+                <div class="game-symbol" style="font-size:2.8rem;filter:drop-shadow(0 0 20px rgba(255,100,0,0.9));">🔥</div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#FFD700;text-shadow:0 0 15px rgba(255,165,0,0.9);letter-spacing:1px;margin-top:4px;">20 SUPER HOT</div>
+              </div>
+            </div>
+            <div class="game-info">
+              <div class="game-title">20 Super Hot</div>
+              <div class="game-provider">EGT / VesiGames</div>
+              <div class="game-players">
+                <span class="live-dot-mini"></span>
+                <span class="player-count" data-base="891">891 <span data-i18n="playing">играят</span></span>
+              </div>
+            </div>
+            <div class="game-hover-overlay">
+              <button class="btn-play" onclick="window.location='games/20-super-hot.html'" data-i18n="play">Играй</button>
+            </div>
+            <div style="position:absolute;top:8px;right:8px;background:linear-gradient(135deg,#FF4500,#FFD700);color:#fff;font-size:0.6rem;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:1px;z-index:5;">🔥 #1 ХИТ</div>
+          </div>
+
+          <div class="game-card active-game" data-category="slots">
+            <div class="game-art game-art-sphinx">
+              <div class="game-art-inner">
+                <div class="game-symbol">🏺</div>
+              </div>
+            </div>
+            <div class="game-info">
+              <div class="game-title" data-i18n="game_sphinx">Златният Сфинкс</div>
+              <div class="game-provider">VesiGames</div>
+              <div class="game-players">
+                <span class="live-dot-mini"></span>
+                <span class="player-count" data-base="218">218 <span data-i18n="playing">играят</span></span>
+              </div>
+            </div>
+            <div class="game-hover-overlay">
+              <button class="btn-play" data-i18n="play">Играй</button>
+            </div>
+          </div>
+
+          <div class="game-card active-game" data-category="slots">
+            <div class="game-art game-art-neon">
+              <div class="game-art-inner">
+                <div class="game-symbol">⚡</div>
+              </div>
+            </div>
+            <div class="game-info">
+              <div class="game-title" data-i18n="game_neon">Неон Раш</div>
+              <div class="game-provider">VesiGames</div>
+              <div class="game-players">
+                <span class="live-dot-mini"></span>
+                <span class="player-count" data-base="495">495 <span data-i18n="playing">играят</span></span>
+              </div>
+            </div>
+            <div class="game-hover-overlay">
+              <button class="btn-play" data-i18n="play">Играй</button>
+            </div>
+          </div>
+
+          <div class="game-card active-game" data-category="slots">
+            <div class="game-art game-art-lucky">
+              <div class="game-art-inner">
+                <div class="game-symbol">🍀</div>
+              </div>
+            </div>
+            <div class="game-info">
+              <div class="game-title" data-i18n="game_lucky">Щастливи Седмици</div>
+              <div class="game-provider">VesiGames</div>
+              <div class="game-players">
+                <span class="live-dot-mini"></span>
+                <span class="player-count" data-base="187">187 <span data-i18n="playing">играят</span></span>
+              </div>
+            </div>
+            <div class="game-hover-overlay">
+              <button class="btn-play" data-i18n="play">Играй</button>
+            </div>
+          </div>
+
+          <!-- Coming Soon Games (6) -->
+          <div class="game-card coming-soon-game" data-category="live">
+            <div class="game-art game-art-live1">
+              <div class="game-art-inner"><div class="game-symbol">🃏</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_blackjack">Блекджек Про</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+          <div class="game-card coming-soon-game" data-category="jackpot">
+            <div class="game-art game-art-jackpot">
+              <div class="game-art-inner"><div class="game-symbol">💎</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_mega_jackpot">Мега Джакпот</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+          <div class="game-card coming-soon-game" data-category="table">
+            <div class="game-art game-art-roulette">
+              <div class="game-art-inner"><div class="game-symbol">🎡</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_roulette">Европейска Рулетка</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+          <div class="game-card coming-soon-game" data-category="live">
+            <div class="game-art game-art-baccarat">
+              <div class="game-art-inner"><div class="game-symbol">🀄</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_baccarat">Бакара Live</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+          <div class="game-card coming-soon-game" data-category="slots">
+            <div class="game-art game-art-space">
+              <div class="game-art-inner"><div class="game-symbol">🚀</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_space">Космически Слот</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+          <div class="game-card coming-soon-game" data-category="table">
+            <div class="game-art game-art-poker">
+              <div class="game-art-inner"><div class="game-symbol">♠️</div></div>
+            </div>
+            <div class="coming-soon-overlay">
+              <div class="coming-soon-icon">🔒</div>
+              <div class="coming-soon-text" data-i18n="in_progress">В Процес</div>
+              <div class="coming-soon-sub" data-i18n="coming_soon_sub">Очаквайте скоро</div>
+            </div>
+            <div class="game-info game-info-disabled">
+              <div class="game-title" data-i18n="game_poker">Texas Hold'em</div>
+              <div class="game-provider">VesiGames</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── 3Г: Trending Sports ───── -->
+    <section class="section-sports" id="sectionSports">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">⚽</span>
+          <h2 class="section-title" data-i18n="trending_sports">Популярни Спортове</h2>
+        </div>
+        <div class="slider-nav">
+          <button class="slider-arrow" id="sportsLeft" aria-label="Назад">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="slider-arrow" id="sportsRight" aria-label="Напред">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sports-slider-wrap">
+        <div class="sports-slider" id="sportsSlider">
+
+          <div class="sport-card" id="sportFootball">
+            <div class="sport-art sport-football"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">⚽</div>
+              <div class="sport-name" data-i18n="sport_football">Футбол</div>
+              <div class="sport-events"><span id="evFootball">248</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportBasket">
+            <div class="sport-art sport-basketball"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🏀</div>
+              <div class="sport-name" data-i18n="sport_basketball">Баскетбол</div>
+              <div class="sport-events"><span id="evBasket">87</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportTennis">
+            <div class="sport-art sport-tennis"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🎾</div>
+              <div class="sport-name" data-i18n="sport_tennis">Тенис</div>
+              <div class="sport-events"><span id="evTennis">134</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportLol">
+            <div class="sport-art sport-esport"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🎮</div>
+              <div class="sport-name">League of Legends</div>
+              <div class="sport-events"><span id="evLol">42</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportHockey">
+            <div class="sport-art sport-hockey"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🏒</div>
+              <div class="sport-name" data-i18n="sport_hockey">Хокей на Лед</div>
+              <div class="sport-events"><span id="evHockey">56</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportAmerFootball">
+            <div class="sport-art sport-amerfootball"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🏈</div>
+              <div class="sport-name" data-i18n="sport_amerfootball">Американски Футбол</div>
+              <div class="sport-events"><span id="evAmer">29</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportBaseball">
+            <div class="sport-art sport-baseball"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">⚾</div>
+              <div class="sport-name" data-i18n="sport_baseball">Бейзбол</div>
+              <div class="sport-events"><span id="evBaseball">71</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+          <div class="sport-card" id="sportCricket">
+            <div class="sport-art sport-cricket"></div>
+            <div class="sport-overlay">
+              <div class="sport-emoji">🏏</div>
+              <div class="sport-name" data-i18n="sport_cricket">Крикет</div>
+              <div class="sport-events"><span id="evCricket">33</span> <span data-i18n="events">събития</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── 3Д: VesiCoin Section ───── -->
+    <section class="section-vesicoin" id="sectionVesiCoin">
+      <div class="vesicoin-content">
+        <div class="vsc-logo-big">
+          <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="34" fill="#0D0A12" stroke="#E8894A" stroke-width="2"/>
+            <g fill="#E8894A">
+              <rect x="33" y="2" width="6" height="8" rx="1.2"/>
+              <rect x="33" y="62" width="6" height="8" rx="1.2"/>
+              <rect x="2" y="33" width="8" height="6" rx="1.2"/>
+              <rect x="62" y="33" width="8" height="6" rx="1.2"/>
+              <rect x="51" y="6" width="6" height="8" rx="1.2" transform="rotate(45 54 10)"/>
+              <rect x="13" y="58" width="6" height="8" rx="1.2" transform="rotate(45 16 62)"/>
+              <rect x="58" y="51" width="8" height="6" rx="1.2" transform="rotate(45 62 54)"/>
+              <rect x="6" y="13" width="8" height="6" rx="1.2" transform="rotate(45 10 16)"/>
+            </g>
+            <circle cx="36" cy="36" r="26" fill="none" stroke="#E8894A" stroke-width="1.5" stroke-dasharray="6 3"/>
+            <circle cx="36" cy="36" r="19" fill="#0D0A12"/>
+            <text x="36" y="33" text-anchor="middle" font-family="'Playfair Display', serif" font-size="10" font-weight="700" fill="#E8894A">Vesi</text>
+            <text x="36" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="600" fill="#C96E30">COIN</text>
+          </svg>
+        </div>
+        <div class="vesicoin-info">
+          <h2 class="vsc-title">VesiCoin <span class="vsc-ticker">(VSC)</span></h2>
+          <p class="vsc-subtitle" data-i18n="vsc_subtitle">Официалната Криптовалута на Vesi Casino</p>
+          <div class="vsc-rate-row">
+            <span class="vsc-rate-label" data-i18n="current_rate">Текущ курс:</span>
+            <span class="vsc-rate-value" id="vscRate">1 VSC = $0.847</span>
+            <span class="vsc-rate-change positive" id="vscChange">▲ +2.4%</span>
+          </div>
+          <div class="vsc-stats">
+            <div class="vsc-stat">
+              <div class="vsc-stat-label" data-i18n="market_cap">Пазарна Кап.</div>
+              <div class="vsc-stat-value" id="vscMarketCap">$12.4M</div>
+            </div>
+            <div class="vsc-stat">
+              <div class="vsc-stat-label" data-i18n="holders">Притежатели</div>
+              <div class="vsc-stat-value" id="vscHolders">8,241</div>
+            </div>
+            <div class="vsc-stat">
+              <div class="vsc-stat-label" data-i18n="volume_24h">Обем 24ч</div>
+              <div class="vsc-stat-value" id="vscVolume">$843K</div>
+            </div>
+          </div>
+          <div class="vsc-buttons">
+            <button class="btn-primary" id="buyVscBtn" data-i18n="buy_vsc">💰 Купи VSC</button>
+            <button class="btn-outline" id="learnVscBtn" data-i18n="learn_more">Научи Повече</button>
+          </div>
+        </div>
+        <div class="vesicoin-chart">
+          <canvas id="vscChart" width="260" height="120"></canvas>
+          <div class="chart-label" data-i18n="chart_label">Цена — последните 7 дни</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Wallet Modal -->
+  <div class="modal-overlay" id="walletModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 data-i18n="wallet_title">Портфейл — VesiCoin</h3>
+        <button class="modal-close" id="walletClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wallet-balance-big">
+          <span class="wallet-vsc-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0D0A12" stroke="#E8894A" stroke-width="1.5"/><text x="16" y="20.5" text-anchor="middle" font-family="'Playfair Display',serif" font-size="10" fill="#E8894A" font-weight="700">V</text></svg>
+          </span>
+          <span id="modalBalance">1,250.00 VSC</span>
+        </div>
+        <div class="wallet-usd">≈ $1,058.75 USD</div>
+        <div class="wallet-actions">
+          <button class="btn-primary" id="depositBtn" data-i18n="deposit">Депозит</button>
+          <button class="btn-outline" id="withdrawBtn" data-i18n="withdraw">Теглене</button>
+        </div>
+        <div class="wallet-address-row">
+          <span class="wallet-addr-label" data-i18n="your_address">Вашият VSC Адрес:</span>
+          <code class="wallet-addr" id="walletAddress">0xVesi...4a2F</code>
+          <button class="copy-btn" id="copyAddr">📋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
